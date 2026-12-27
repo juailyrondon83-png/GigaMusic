@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <!-- Deep obsidian crystal plate -->
+    <radialGradient id="gmBg" cx="35%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#1e2240"/>
+      <stop offset="48%" stop-color="#0b0e1c"/>
+      <stop offset="100%" stop-color="#04050a"/>
+    </radialGradient>
+
+    <!-- Prismatic ribbon gradient (cyan -> electric blue -> violet -> magenta -> lime) -->
+    <linearGradient id="gmPrism" x1="92" y1="88" x2="420" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="28%" stop-color="#3b82f6"/>
+      <stop offset="56%" stop-color="#9333ea"/>
+      <stop offset="80%" stop-color="#ff2e93"/>
+      <stop offset="100%" stop-color="#b8ff2c"/>
+    </linearGradient>
+
+    <!-- Counter-spectrum inner bevel highlight -->
+    <linearGradient id="gmHighlight" x1="396" y1="112" x2="112" y2="408" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c4ff4d" stop-opacity="0.95"/>
+      <stop offset="42%" stop-color="#00f5ff" stop-opacity="0.95"/>
+      <stop offset="78%" stop-color="#f472b6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- Specular rim stroke for squircle -->
+    <linearGradient id="gmRim" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="32%" stop-color="#00f5ff" stop-opacity="0.28"/>
+      <stop offset="68%" stop-color="#a855f7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ff2e93" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- Top Liquid Glass dome reflection -->
+    <linearGradient id="gmGlassSheen" x1="256" y1="12" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Subtle internal ambient caustic -->
+    <radialGradient id="gmCaustic" cx="68%" cy="62%" r="52%">
+      <stop offset="0%" stop-color="#ff2e93" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft neon bloom -->
+    <filter id="gmGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="16" result="blurWide"/>
+      <feGaussianBlur stdDeviation="5" result="blurTight"/>
+      <feMerge>
+        <feMergeNode in="blurWide"/>
+        <feMergeNode in="blurTight"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base crystal squircle -->
+  <rect width="512" height="512" rx="122" fill="url(#gmBg)"/>
+  <rect width="512" height="512" rx="122" fill="url(#gmCaustic)"/>
+
+  <!-- Upper glass dome reflection -->
+  <path
+    d="M122 14H390C449.647 14 498 62.353 498 122V196C420 228 334 242 256 242C178 242 92 228 14 196V122C14 62.353 62.353 14 122 14Z"
+    fill="url(#gmGlassSheen)"
+  />
+
+  <!-- Crisp beveled glass outer border -->
+  <rect x="14" y="14" width="484" height="484" rx="110" stroke="url(#gmRim)" stroke-width="4"/>
+
+  <!-- Subtle concentric acoustic guide ring -->
+  <circle cx="256" cy="256" r="174" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2" stroke-dasharray="10 14"/>
+
+  <!-- Sculpted Prismatic G Ribbon -->
+  <g filter="url(#gmGlow)">
+    <!-- Outer full-body neon ribbon -->
+    <path
+      d="M352 162C326 132 292 118 254 118C176 118 116 179 116 256C116 333 176 394 256 394C334 394 394 338 394 258V244H256"
+      stroke="url(#gmPrism)"
+      stroke-width="46"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- Inner prismatic counter-sheen -->
+    <path
+      d="M352 162C326 132 292 118 254 118C176 118 116 179 116 256C116 333 176 394 256 394C334 394 394 338 394 258V244H256"
+      stroke="url(#gmHighlight)"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0.92"
+    />
+
+    <!-- Crisp white optical filament on upper crest -->
+    <path
+      d="M342 152C318 128 287 118 254 118C194 118 144 156 126 212"
+      stroke="#ffffff"
+      stroke-width="5.5"
+      stroke-linecap="round"
+      opacity="0.88"
+    />
+  </g>
+
+  <!-- Central sonic pulse accent bars inside G bowl -->
+  <g>
+    <rect x="200" y="232" width="16" height="48" rx="8" fill="#00f5ff" opacity="0.9"/>
+    <rect x="228" y="206" width="16" height="100" rx="8" fill="#ffffff" opacity="0.96"/>
+    <rect x="256" y="220" width="16" height="72" rx="8" fill="#ff2e93" opacity="0.85"/>
+  </g>
+</svg>

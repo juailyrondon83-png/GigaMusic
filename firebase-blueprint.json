@@ -1,0 +1,254 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile, audio/visual preferences, and listening statistics for AuraGlass Music.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication user ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name shown in the profile."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Private email address (owner-only access)."
+        },
+        "avatarSeed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Deterministic seed for procedural vector avatar."
+        },
+        "dataSaver": {
+          "type": "boolean",
+          "description": "Limits streaming quality and blocks automatic downloads."
+        },
+        "crossfadeSec": {
+          "type": "number",
+          "description": "Crossfade duration in seconds (0 to 12)."
+        },
+        "normalizeVolume": {
+          "type": "boolean",
+          "description": "Enables dynamic loudness normalization."
+        },
+        "karaokeFontSize": {
+          "type": "string",
+          "enum": ["sm", "md", "lg"],
+          "description": "Preferred lyric font size in Karaoke mode."
+        },
+        "karaokeOffsetMs": {
+          "type": "number",
+          "description": "Fine sync offset in milliseconds (-500 to 500)."
+        },
+        "showTranslations": {
+          "type": "boolean",
+          "description": "Shows translated or transliterated lines when available."
+        },
+        "reducedMotion": {
+          "type": "boolean",
+          "description": "Reduces decorative motion and 3D tilt effects."
+        },
+        "listeningSeconds": {
+          "type": "number",
+          "description": "Total accumulated listening time in seconds."
+        },
+        "streakDays": {
+          "type": "number",
+          "description": "Consecutive listening streak days."
+        },
+        "lastListenDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16,
+          "description": "ISO date string (YYYY-MM-DD) of last playback session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "avatarSeed",
+        "dataSaver",
+        "crossfadeSec",
+        "normalizeVolume",
+        "karaokeFontSize",
+        "karaokeOffsetMs",
+        "showTranslations",
+        "reducedMotion",
+        "listeningSeconds",
+        "streakDays",
+        "lastListenDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedTrack": {
+      "title": "SavedTrack",
+      "description": "A track saved to a user's cloud library.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the user who saved the track."
+        },
+        "trackId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique track identifier."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Track title."
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Primary artist name."
+        },
+        "album": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Album title."
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Duration in seconds (0 to 7200)."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["local", "itunes", "official"],
+          "description": "Adapter source identifier."
+        },
+        "genre": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64,
+          "description": "Music genre."
+        },
+        "coverUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512,
+          "description": "Optional external album cover URL from official API metadata."
+        },
+        "isOfficial": {
+          "type": "boolean",
+          "description": "Whether the track is verified as an official release."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when saved."
+        }
+      },
+      "required": [
+        "ownerId",
+        "trackId",
+        "title",
+        "artist",
+        "album",
+        "durationSec",
+        "source",
+        "genre",
+        "isOfficial",
+        "createdAt"
+      ]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "User-created playlist containing up to 50 ordered track IDs.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the playlist owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Playlist name."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240,
+          "description": "Short playlist description."
+        },
+        "accentHue": {
+          "type": "number",
+          "description": "Hue value (0 to 360) for procedural playlist artwork."
+        },
+        "trackIds": {
+          "type": "array",
+          "description": "Ordered list of track IDs (maximum 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "description",
+        "accentHue",
+        "trackIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences scoped strictly to the owning user."
+    },
+    "/users/{userId}/savedTracks/{trackId}": {
+      "schema": { "$ref": "#/entities/SavedTrack" },
+      "description": "Songs saved by the user in their cloud library."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "Playlists owned by the user."
+    }
+  }
+}

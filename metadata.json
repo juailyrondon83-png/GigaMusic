@@ -1,0 +1,6 @@
+{
+  "name": "Giga Music",
+  "description": "Reproductor musical Liquid Glass con karaoke sincronizado, audio offline persistente, ecualizador interactivo y sincronización en la nube con Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
